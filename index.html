@@ -1,0 +1,1000 @@
+<!--
+  MENENDEZ DENTAL ASSOCIATES — mockup de outreach en frío
+  ============================================================
+  DIRECCIÓN DE DISEÑO ELEGIDA: C — Cálido Familiar
+  Motivo: es una clínica de varios doctores/equipo liderada por el Dr. Menendez
+  (no un consultorio solitario), atiende familias en Miami, tono bilingüe cercano.
+  El logo real es azul marino ("M" con diente) — se usa como color de marca
+  reconocible (--ink/--primary) combinado con paleta cálida (crema, terracota, salvia).
+
+  HERO ELEGIDO: (iii) Composición en capas — foto real de colaboradora + paciente
+  niño tomados de la mano, con imagen de recepción superpuesta y card flotante
+  de reseñas/teléfono. (El mockup anterior de esta serie usó otros tipos de hero;
+  se evita repetir composición centrada o slider.)
+
+  SECCIONES Y ORDEN (8 secciones de contenido, no las 11 de la biblioteca):
+  1. Header fijo
+  2. Hero en capas (con barra de confianza embebida: reseñas, idiomas, ubicación)
+  3. Servicios (grid asimétrico, tarjeta de Urgencias destacada)
+  4. Sobre los doctores (asimétrico — dos doctores reales, no genérico)
+  5. "Como en casa" — SECCIÓN FIRMA propia de este sitio (recepción real +
+     foto cálida madre/paciente-niño, ángulo "somos un equipo, no un consultorio")
+  6. Proceso numerado (01–04)
+  7. Reseñas (1,210 Google reviews 5.0 + redes) — prueba social real, sin inventar citas
+  8. Turnos + Ubicación combinados (form placeholder + horarios + mapa)
+  9. CTA final full-width
+  + Footer + barra CTA sticky mobile
+
+  Bilingüe ES/EN real vía [data-lang-content] + html[data-lang] (toggle en header).
+  Fotos reales en /images (ver comentarios REEMPLAZAR para las que aún faltan).
+-->
+<!DOCTYPE html>
+<html lang="es" data-lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Menendez Dental Associates | Odontología Familiar en Miami, FL</title>
+<meta name="description" content="Menendez Dental Associates — odontología familiar, restaurativa, cosmética y de urgencias en Miami. Se habla español. Más de 1,200 pacientes confían en nuestro equipo.">
+<link rel="icon" href="images/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&family=Nunito+Sans:ital,opsz,wght@0,6..12,400;0,6..12,500;0,6..12,600;0,6..12,700;0,6..12,800;1,6..12,500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#FBF7EF;
+    --surface:#FFFFFF;
+    --surface-alt:#F3ECE0;
+    --ink:#1C3A5E;
+    --ink-soft:#3C5674;
+    --muted:#6B7787;
+    --primary:#1C3A5E;
+    --primary-dark:#14293F;
+    --accent:#C9704A;
+    --accent-dark:#B15C39;
+    --sage:#7C9473;
+    --sage-dark:#61765A;
+    --line:#E7DDCB;
+    --cream:#FBF7EF;
+    --radius-sm:10px;
+    --radius-md:18px;
+    --radius-lg:28px;
+    --shadow-sm:0 2px 8px rgba(28,58,94,0.06);
+    --shadow-md:0 12px 32px rgba(28,58,94,0.10);
+    --shadow-lg:0 24px 60px rgba(28,58,94,0.14);
+    --font-head:'Quicksand', sans-serif;
+    --font-body:'Nunito Sans', sans-serif;
+  }
+
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:var(--font-body);
+    background:var(--bg);
+    color:var(--ink-soft);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  img{max-width:100%; display:block;}
+  a{color:inherit; text-decoration:none;}
+  ul{list-style:none;}
+  button{font-family:inherit; cursor:pointer;}
+  h1,h2,h3,h4{font-family:var(--font-head); color:var(--ink); font-weight:700; letter-spacing:-0.01em;}
+  .container{max-width:1200px; margin:0 auto; padding:0 24px;}
+  section{position:relative;}
+
+  :focus-visible{outline:3px solid var(--accent); outline-offset:3px;}
+
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:8px;
+    font-family:var(--font-head);
+    font-size:0.78rem; font-weight:700; letter-spacing:0.14em;
+    text-transform:uppercase; color:var(--accent-dark);
+    margin-bottom:14px;
+  }
+  .eyebrow::before{content:''; width:22px; height:2px; background:var(--accent); border-radius:2px;}
+
+  .btn{
+    display:inline-flex; align-items:center; justify-content:center; gap:10px;
+    padding:16px 30px; border-radius:100px; font-weight:700; font-size:0.98rem;
+    border:2px solid transparent; transition:transform .25s ease, box-shadow .25s ease, background .25s ease;
+    white-space:nowrap;
+  }
+  .btn-primary{background:var(--accent); color:#fff; box-shadow:var(--shadow-sm);}
+  .btn-primary:hover{background:var(--accent-dark); transform:translateY(-2px); box-shadow:var(--shadow-md);}
+  .btn-outline{background:transparent; border-color:var(--ink); color:var(--ink);}
+  .btn-outline:hover{background:var(--ink); color:#fff; transform:translateY(-2px);}
+  .btn-light{background:#fff; color:var(--ink);}
+  .btn-light:hover{transform:translateY(-2px); box-shadow:var(--shadow-md);}
+  .btn-sm{padding:11px 20px; font-size:0.88rem;}
+
+  /* reveal on scroll */
+  .reveal{opacity:0; transform:translateY(28px); transition:opacity .7s ease, transform .7s ease;}
+  .reveal.is-visible{opacity:1; transform:translateY(0);}
+  .reveal-delay-1.is-visible{transition-delay:.1s;}
+  .reveal-delay-2.is-visible{transition-delay:.2s;}
+  .reveal-delay-3.is-visible{transition-delay:.3s;}
+
+  /* language toggle visibility */
+  html[data-lang="es"] [data-lang-content="en"]{display:none;}
+  html[data-lang="en"] [data-lang-content="es"]{display:none;}
+
+  /* ============ HEADER ============ */
+  header{
+    position:fixed; top:0; left:0; right:0; z-index:1000;
+    background:rgba(251,247,239,0.85);
+    backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px);
+    border-bottom:1px solid transparent;
+    transition:background .3s ease, box-shadow .3s ease, border-color .3s ease, padding .3s ease;
+    padding:18px 0;
+  }
+  header.scrolled{
+    background:rgba(251,247,239,0.97);
+    box-shadow:0 4px 20px rgba(28,58,94,0.08);
+    border-color:var(--line);
+    padding:10px 0;
+  }
+  .header-inner{display:flex; align-items:center; justify-content:space-between; gap:20px;}
+  .brand{display:flex; align-items:center; gap:12px; font-family:var(--font-head); font-weight:700; color:var(--ink); font-size:1.05rem;}
+  .brand img{height:42px; width:auto; transition:height .3s ease;}
+  header.scrolled .brand img{height:36px;}
+  nav.main-nav{display:flex; align-items:center; gap:30px;}
+  nav.main-nav a{font-weight:600; font-size:0.95rem; color:var(--ink-soft); transition:color .2s ease; position:relative;}
+  nav.main-nav a:hover{color:var(--accent-dark);}
+  .header-actions{display:flex; align-items:center; gap:14px;}
+  .lang-toggle{
+    display:flex; border:2px solid var(--line); border-radius:100px; overflow:hidden; font-size:0.8rem; font-weight:700;
+  }
+  .lang-toggle button{
+    padding:7px 13px; background:transparent; border:none; color:var(--muted); transition:all .2s ease;
+  }
+  .lang-toggle button.active{background:var(--ink); color:#fff;}
+  .header-phone{display:flex; align-items:center; gap:8px; font-weight:700; color:var(--ink); font-size:0.95rem;}
+  .header-phone svg{width:18px; height:18px; flex-shrink:0;}
+  .hamburger{display:none; flex-direction:column; gap:5px; background:none; border:none; padding:6px;}
+  .hamburger span{width:26px; height:3px; background:var(--ink); border-radius:3px; transition:all .3s ease;}
+  .hamburger.open span:nth-child(1){transform:translateY(8px) rotate(45deg);}
+  .hamburger.open span:nth-child(2){opacity:0;}
+  .hamburger.open span:nth-child(3){transform:translateY(-8px) rotate(-45deg);}
+
+  .mobile-menu{
+    position:fixed; inset:0; background:var(--bg); z-index:999;
+    display:flex; flex-direction:column; padding:110px 30px 40px;
+    transform:translateX(100%); transition:transform .35s ease; gap:26px;
+  }
+  .mobile-menu.open{transform:translateX(0);}
+  .mobile-menu a{font-family:var(--font-head); font-size:1.4rem; font-weight:700; color:var(--ink);}
+  .mobile-menu .mm-actions{margin-top:auto; display:flex; flex-direction:column; gap:14px;}
+
+  /* ============ STICKY MOBILE CTA ============ */
+  .sticky-cta{
+    display:none; position:fixed; bottom:0; left:0; right:0; z-index:900;
+    background:#fff; border-top:1px solid var(--line); box-shadow:0 -6px 24px rgba(28,58,94,0.12);
+    padding:10px 14px; gap:10px;
+  }
+  .sticky-cta a{flex:1; text-align:center; padding:13px 10px; border-radius:100px; font-weight:700; font-size:0.9rem;}
+  .sticky-cta .call{background:var(--surface-alt); color:var(--ink);}
+  .sticky-cta .book{background:var(--accent); color:#fff;}
+
+  /* ============ HERO (layered composition) ============ */
+  .hero{
+    padding:150px 0 90px;
+    background:
+      radial-gradient(ellipse 900px 500px at 85% -10%, rgba(124,148,115,0.16), transparent),
+      radial-gradient(ellipse 700px 500px at -10% 40%, rgba(201,112,74,0.10), transparent);
+  }
+  .hero-grid{
+    display:grid; grid-template-columns:1.05fr 0.95fr; gap:60px; align-items:center;
+  }
+  .hero-copy .eyebrow{color:var(--sage-dark);}
+  .hero h1{
+    font-size:clamp(2.4rem, 4.6vw, 3.6rem); line-height:1.08; margin-bottom:22px;
+  }
+  .hero h1 .accent-word{color:var(--accent);}
+  .hero-sub{font-size:1.13rem; color:var(--muted); max-width:520px; margin-bottom:34px;}
+  .hero-actions{display:flex; flex-wrap:wrap; gap:16px; margin-bottom:42px;}
+  .hero-trust{
+    display:flex; flex-wrap:wrap; gap:28px; padding-top:28px; border-top:1px solid var(--line);
+  }
+  .trust-item{display:flex; align-items:center; gap:10px;}
+  .trust-item svg{width:22px; height:22px; color:var(--accent); flex-shrink:0;}
+  .trust-item .t-num{font-family:var(--font-head); font-weight:700; color:var(--ink); font-size:1.05rem; display:block;}
+  .trust-item .t-label{font-size:0.82rem; color:var(--muted);}
+
+  .hero-visual{position:relative; padding:20px 30px 40px 0;}
+  .hero-visual .img-main{
+    border-radius:var(--radius-lg); overflow:hidden; box-shadow:var(--shadow-lg);
+    aspect-ratio:4/5; position:relative;
+  }
+  .hero-visual .img-main img{width:100%; height:100%; object-fit:cover;}
+  .hero-visual .img-float{
+    position:absolute; bottom:-36px; left:-40px; width:56%;
+    border-radius:var(--radius-md); overflow:hidden; box-shadow:var(--shadow-lg);
+    border:5px solid var(--bg); aspect-ratio:5/4;
+  }
+  .hero-visual .img-float img{width:100%; height:100%; object-fit:cover;}
+  .hero-visual .card-float{
+    position:absolute; top:24px; right:-14px; background:#fff; border-radius:var(--radius-md);
+    box-shadow:var(--shadow-md); padding:16px 20px; display:flex; align-items:center; gap:12px; max-width:230px;
+  }
+  .card-float .stars{color:#E8A73B; font-size:0.95rem; letter-spacing:2px;}
+  .card-float .cf-num{font-family:var(--font-head); font-weight:700; color:var(--ink); font-size:1.15rem;}
+  .card-float .cf-label{font-size:0.75rem; color:var(--muted);}
+
+  /* ============ SECTION SHELLS ============ */
+  .section{padding:100px 0;}
+  .section-alt{background:var(--surface-alt);}
+  .section-head{max-width:640px; margin-bottom:56px;}
+  .section-head.center{margin-left:auto; margin-right:auto; text-align:center;}
+  .section-head h2{font-size:clamp(1.9rem, 3.4vw, 2.6rem); line-height:1.15;}
+  .section-head p{color:var(--muted); font-size:1.05rem; margin-top:16px;}
+
+  /* ============ SERVICIOS ============ */
+  .services-grid{
+    display:grid; grid-template-columns:repeat(3, 1fr); gap:22px;
+  }
+  .service-card{
+    background:#fff; border-radius:var(--radius-md); padding:34px 28px; border:1px solid var(--line);
+    transition:transform .3s ease, box-shadow .3s ease, border-color .3s ease;
+  }
+  .service-card:hover{transform:translateY(-6px); box-shadow:var(--shadow-md); border-color:transparent;}
+  .service-card .icon-wrap{
+    width:56px; height:56px; border-radius:14px; background:var(--surface-alt);
+    display:flex; align-items:center; justify-content:center; margin-bottom:20px;
+    color:var(--sage-dark);
+  }
+  .service-card svg{width:28px; height:28px;}
+  .service-card h3{font-size:1.15rem; margin-bottom:8px;}
+  .service-card p{font-size:0.92rem; color:var(--muted);}
+  .service-card.featured{
+    background:var(--ink); border-color:var(--ink); color:#fff;
+    grid-column:span 2;
+    display:flex; flex-direction:column; justify-content:center;
+  }
+  .service-card.featured .icon-wrap{background:rgba(255,255,255,0.12); color:var(--accent);}
+  .service-card.featured h3{color:#fff;}
+  .service-card.featured p{color:rgba(255,255,255,0.72);}
+  .service-card.featured a{color:var(--accent); font-weight:700; margin-top:14px; display:inline-flex; align-items:center; gap:6px;}
+
+  /* ============ SOBRE LOS DOCTORES ============ */
+  .doctors{
+    display:grid; grid-template-columns:0.85fr 1.15fr; gap:70px; align-items:center;
+  }
+  .doctors-visual{position:relative;}
+  .doctors-visual .dv-main{border-radius:var(--radius-lg); overflow:hidden; box-shadow:var(--shadow-lg); aspect-ratio:3/4;}
+  .doctors-visual .dv-main img{width:100%; height:100%; object-fit:cover;}
+  .doctors-visual .dv-badge{
+    position:absolute; bottom:-28px; right:-24px; background:var(--accent); color:#fff;
+    border-radius:var(--radius-md); padding:18px 22px; box-shadow:var(--shadow-md);
+    max-width:190px;
+  }
+  .dv-badge .dv-badge-num{font-family:var(--font-head); font-size:1.3rem; font-weight:700;}
+  .dv-badge .dv-badge-label{font-size:0.78rem; opacity:0.9;}
+
+  .doctors-copy h2{margin-bottom:18px;}
+  .doctors-copy > p{color:var(--muted); font-size:1.05rem; margin-bottom:28px;}
+  .doctor-names{display:flex; flex-wrap:wrap; gap:14px; margin-bottom:28px;}
+  .doctor-name-pill{
+    background:#fff; border:1px solid var(--line); border-radius:100px; padding:10px 18px 10px 10px;
+    display:flex; align-items:center; gap:10px; font-weight:700; color:var(--ink); font-size:0.92rem;
+  }
+  .doctor-name-pill .dot{width:34px; height:34px; border-radius:50%; background:var(--sage); color:#fff; display:flex; align-items:center; justify-content:center; font-family:var(--font-head); font-size:0.85rem;}
+  .credential-pills{display:flex; flex-wrap:wrap; gap:10px;}
+  .credential-pill{
+    background:var(--surface-alt); border-radius:100px; padding:9px 16px; font-size:0.85rem; font-weight:600; color:var(--ink-soft);
+    display:flex; align-items:center; gap:8px;
+  }
+  .credential-pill svg{width:15px; height:15px; color:var(--sage-dark);}
+
+  /* ============ COMO EN CASA (signature) ============ */
+  .home-section{
+    background:var(--ink); color:#fff; border-radius:var(--radius-lg); margin:0 24px; padding:80px 60px;
+    position:relative; overflow:hidden;
+  }
+  .home-section::before{
+    content:''; position:absolute; width:480px; height:480px; border-radius:50%;
+    background:radial-gradient(circle, rgba(201,112,74,0.22), transparent 70%);
+    top:-160px; right:-140px;
+  }
+  .home-grid{display:grid; grid-template-columns:1fr 1fr; gap:60px; align-items:center; position:relative; z-index:1;}
+  .home-copy .eyebrow{color:var(--accent);}
+  .home-copy .eyebrow::before{background:var(--accent);}
+  .home-copy h2{color:#fff; font-size:clamp(1.9rem,3.2vw,2.5rem); margin-bottom:20px;}
+  .home-copy p{color:rgba(255,255,255,0.75); font-size:1.05rem; margin-bottom:16px;}
+  .home-copy .quote-tag{
+    display:inline-block; margin-top:18px; font-family:var(--font-head); font-weight:700; font-size:1.05rem;
+    color:#fff; border-left:3px solid var(--accent); padding-left:16px;
+  }
+  .home-visual{position:relative; display:grid; grid-template-columns:1fr 1fr; gap:16px;}
+  .home-visual img{
+    border-radius:var(--radius-md); width:100%; height:100%; object-fit:cover; box-shadow:var(--shadow-lg);
+  }
+  .home-visual .hv-tall{aspect-ratio:3/4.4; grid-row:span 2;}
+  .home-visual .hv-a{align-self:end; aspect-ratio:1/1;}
+  .home-visual .hv-b{aspect-ratio:1/1;}
+
+  /* ============ PROCESO NUMERADO ============ */
+  .process-list{display:grid; grid-template-columns:repeat(4, 1fr); gap:0;}
+  .process-item{
+    padding:0 26px 0 0; border-right:1px solid var(--line); position:relative;
+  }
+  .process-item:last-child{border-right:none; padding-right:0;}
+  .process-num{
+    font-family:var(--font-head); font-size:2.8rem; font-weight:700; color:var(--line); line-height:1; margin-bottom:18px;
+    -webkit-text-stroke:1px var(--accent); color:transparent;
+  }
+  .process-item h3{font-size:1.1rem; margin-bottom:10px;}
+  .process-item p{font-size:0.9rem; color:var(--muted);}
+
+  /* ============ RESEÑAS ============ */
+  .reviews-band{
+    display:grid; grid-template-columns:0.9fr 1.1fr; gap:60px; align-items:center;
+  }
+  .reviews-stat{
+    background:#fff; border-radius:var(--radius-lg); padding:48px 40px; text-align:center; box-shadow:var(--shadow-md);
+    border:1px solid var(--line);
+  }
+  .reviews-stat .stars-big{color:#E8A73B; font-size:1.6rem; letter-spacing:6px; margin-bottom:14px;}
+  .reviews-stat .big-num{font-family:var(--font-head); font-size:3.4rem; font-weight:700; color:var(--ink); line-height:1;}
+  .reviews-stat .big-label{color:var(--muted); font-size:0.95rem; margin-top:10px; margin-bottom:26px;}
+  .social-counts{display:flex; justify-content:center; gap:24px; border-top:1px solid var(--line); padding-top:24px;}
+  .social-counts a{display:flex; flex-direction:column; align-items:center; gap:6px; font-size:0.82rem; color:var(--muted); font-weight:600;}
+  .social-counts svg{width:22px; height:22px; color:var(--ink);}
+  .social-counts .sc-num{font-family:var(--font-head); font-weight:700; color:var(--ink); font-size:1.05rem;}
+
+  .reviews-copy h2{margin-bottom:18px;}
+  .reviews-copy p{color:var(--muted); font-size:1.05rem; margin-bottom:16px;}
+  .reviews-badges{display:flex; flex-wrap:wrap; gap:14px; margin-top:26px;}
+  .review-badge{
+    background:var(--surface-alt); border-radius:var(--radius-sm); padding:16px 20px; flex:1; min-width:150px;
+  }
+  .review-badge .rb-num{font-family:var(--font-head); font-weight:700; color:var(--accent-dark); font-size:1.3rem;}
+  .review-badge .rb-label{font-size:0.8rem; color:var(--muted);}
+
+  /* ============ TURNOS + UBICACION ============ */
+  .book-grid{display:grid; grid-template-columns:1fr 1fr; gap:50px;}
+  .book-form{
+    background:#fff; border-radius:var(--radius-lg); padding:44px; box-shadow:var(--shadow-md); border:1px solid var(--line);
+  }
+  .book-form h3{font-size:1.3rem; margin-bottom:6px;}
+  .book-form > p{color:var(--muted); font-size:0.92rem; margin-bottom:26px;}
+  .form-row{display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-bottom:16px;}
+  .form-field{display:flex; flex-direction:column; gap:7px; margin-bottom:16px;}
+  .form-field label{font-size:0.85rem; font-weight:700; color:var(--ink);}
+  .form-field input, .form-field select, .form-field textarea{
+    border:1.5px solid var(--line); border-radius:var(--radius-sm); padding:13px 16px; font-family:inherit;
+    font-size:0.95rem; background:var(--bg); color:var(--ink); transition:border-color .2s ease;
+  }
+  .form-field input:focus, .form-field select:focus, .form-field textarea:focus{
+    border-color:var(--accent); outline:none;
+  }
+  .book-form .btn{width:100%; margin-top:6px;}
+  .form-success{
+    display:none; text-align:center; padding:30px 10px;
+  }
+  .form-success.show{display:block;}
+  .form-success .fs-icon{
+    width:64px; height:64px; border-radius:50%; background:var(--sage); color:#fff; display:flex; align-items:center;
+    justify-content:center; margin:0 auto 18px;
+  }
+  .form-success .fs-icon svg{width:30px; height:30px;}
+  .form-success h3{margin-bottom:10px;}
+  .form-success p{color:var(--muted); font-size:0.92rem;}
+
+  .location-panel{display:flex; flex-direction:column; gap:24px;}
+  .location-card{
+    background:var(--surface-alt); border-radius:var(--radius-lg); padding:32px; flex:1;
+  }
+  .location-card h3{font-size:1.1rem; margin-bottom:18px; display:flex; align-items:center; gap:10px;}
+  .location-card h3 svg{width:20px; height:20px; color:var(--accent-dark);}
+  .hours-row{display:flex; justify-content:space-between; padding:10px 0; border-bottom:1px solid var(--line); font-size:0.92rem;}
+  .hours-row:last-child{border-bottom:none;}
+  .hours-row span:first-child{font-weight:600; color:var(--ink);}
+  .hours-row span:last-child{color:var(--muted);}
+  .map-embed{border-radius:var(--radius-lg); overflow:hidden; box-shadow:var(--shadow-sm); border:1px solid var(--line);}
+  .map-embed iframe{width:100%; height:220px; border:0; display:block;}
+
+  /* ============ CTA FINAL ============ */
+  .cta-final{
+    background:linear-gradient(135deg, var(--sage-dark), var(--sage));
+    border-radius:var(--radius-lg); margin:0 24px; padding:70px 50px; text-align:center; color:#fff;
+  }
+  .cta-final h2{color:#fff; font-size:clamp(1.8rem,3.2vw,2.4rem); margin-bottom:16px;}
+  .cta-final p{color:rgba(255,255,255,0.85); max-width:560px; margin:0 auto 34px; font-size:1.05rem;}
+  .cta-final-actions{display:flex; justify-content:center; gap:16px; flex-wrap:wrap;}
+  .cta-final .btn-outline{border-color:#fff; color:#fff;}
+  .cta-final .btn-outline:hover{background:#fff; color:var(--sage-dark);}
+
+  /* ============ FOOTER ============ */
+  footer{background:var(--primary-dark); color:rgba(255,255,255,0.75); padding:70px 0 30px;}
+  .footer-grid{display:grid; grid-template-columns:1.4fr 1fr 1fr 1.2fr; gap:40px; margin-bottom:50px;}
+  .footer-brand{display:flex; align-items:center; gap:12px; margin-bottom:18px;}
+  .footer-brand img{height:38px; filter:brightness(0) invert(1);}
+  .footer-brand span{font-family:var(--font-head); font-weight:700; color:#fff; font-size:1.05rem;}
+  .footer-col h4{color:#fff; font-size:0.95rem; margin-bottom:18px; font-family:var(--font-head);}
+  .footer-col ul{display:flex; flex-direction:column; gap:12px;}
+  .footer-col a{font-size:0.9rem; transition:color .2s ease;}
+  .footer-col a:hover{color:var(--accent);}
+  .footer-social{display:flex; gap:12px; margin-top:8px;}
+  .footer-social a{
+    width:38px; height:38px; border-radius:50%; background:rgba(255,255,255,0.08); display:flex; align-items:center;
+    justify-content:center; transition:background .2s ease;
+  }
+  .footer-social a:hover{background:var(--accent);}
+  .footer-social svg{width:18px; height:18px;}
+  .footer-bottom{border-top:1px solid rgba(255,255,255,0.12); padding-top:24px; display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; font-size:0.82rem;}
+
+  /* ============ FAQ helper (accordion within book/location not used, kept minimal) ============ */
+
+  /* ============ RESPONSIVE ============ */
+  @media (max-width:980px){
+    nav.main-nav, .header-phone{display:none;}
+    .hamburger{display:flex;}
+    .hero-grid{grid-template-columns:1fr; gap:70px;}
+    .hero-visual{padding:10px 20px 60px 20px; order:-1;}
+    .services-grid{grid-template-columns:repeat(2,1fr);}
+    .service-card.featured{grid-column:span 2;}
+    .doctors{grid-template-columns:1fr; gap:50px;}
+    .doctors-visual{max-width:420px; margin:0 auto;}
+    .home-section{padding:56px 30px;}
+    .home-grid{grid-template-columns:1fr;}
+    .home-visual{order:-1;}
+    .process-list{grid-template-columns:1fr 1fr; row-gap:36px;}
+    .process-item{border-right:none; border-bottom:1px solid var(--line); padding-bottom:26px;}
+    .process-item:nth-child(2n){padding-left:26px;}
+    .reviews-band{grid-template-columns:1fr;}
+    .book-grid{grid-template-columns:1fr;}
+    .footer-grid{grid-template-columns:1fr 1fr;}
+    .sticky-cta{display:flex;}
+    body{padding-bottom:70px;}
+  }
+  @media (max-width:640px){
+    .container{padding:0 18px;}
+    .section{padding:70px 0;}
+    .hero{padding:120px 0 60px;}
+    .hero-visual .img-float{width:62%; left:-16px; bottom:-26px;}
+    .services-grid{grid-template-columns:1fr;}
+    .service-card.featured{grid-column:span 1;}
+    .form-row{grid-template-columns:1fr;}
+    .process-list{grid-template-columns:1fr;}
+    .footer-grid{grid-template-columns:1fr;}
+    .home-section{margin:0 12px; padding:44px 22px;}
+    .cta-final{margin:0 12px; padding:50px 26px;}
+    .footer-bottom{flex-direction:column;}
+  }
+</style>
+</head>
+<body>
+
+<!-- ================= HEADER ================= -->
+<header id="siteHeader">
+  <div class="container header-inner">
+    <a href="#top" class="brand">
+      <img src="images/logo.png" alt="Menendez Dental Associates">
+    </a>
+    <nav class="main-nav">
+      <a href="#servicios" data-lang-content="es">Servicios</a><a href="#servicios" data-lang-content="en">Services</a>
+      <a href="#doctores" data-lang-content="es">Nuestros Doctores</a><a href="#doctores" data-lang-content="en">Our Doctors</a>
+      <a href="#resenas" data-lang-content="es">Reseñas</a><a href="#resenas" data-lang-content="en">Reviews</a>
+      <a href="#turnos" data-lang-content="es">Ubicación</a><a href="#turnos" data-lang-content="en">Location</a>
+    </nav>
+    <div class="header-actions">
+      <a class="header-phone" href="tel:+13052267135">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        <span>(305) 226-7135</span>
+      </a>
+      <div class="lang-toggle">
+        <button type="button" data-set-lang="es" class="active">ES</button>
+        <button type="button" data-set-lang="en">EN</button>
+      </div>
+      <a href="#turnos" class="btn btn-primary btn-sm" data-lang-content="es">Agendar</a>
+      <a href="#turnos" class="btn btn-primary btn-sm" data-lang-content="en">Book Now</a>
+      <button class="hamburger" id="hamburgerBtn" aria-label="Abrir menú" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#servicios" data-lang-content="es">Servicios</a><a href="#servicios" data-lang-content="en">Services</a>
+  <a href="#doctores" data-lang-content="es">Nuestros Doctores</a><a href="#doctores" data-lang-content="en">Our Doctors</a>
+  <a href="#resenas" data-lang-content="es">Reseñas</a><a href="#resenas" data-lang-content="en">Reviews</a>
+  <a href="#turnos" data-lang-content="es">Ubicación y Turnos</a><a href="#turnos" data-lang-content="en">Location & Booking</a>
+  <div class="mm-actions">
+    <a href="tel:+13052267135" class="btn btn-outline">(305) 226-7135</a>
+    <a href="#turnos" class="btn btn-primary" data-lang-content="es">Agendar Turno</a>
+    <a href="#turnos" class="btn btn-primary" data-lang-content="en">Book Appointment</a>
+  </div>
+</div>
+
+<!-- ================= HERO ================= -->
+<div id="top"></div>
+<section class="hero">
+  <div class="container hero-grid">
+    <div class="hero-copy reveal">
+      <p class="eyebrow" data-lang-content="es">Odontología familiar en Miami</p>
+      <p class="eyebrow" data-lang-content="en">Family dentistry in Miami</p>
+      <h1 data-lang-content="es">Un equipo que te cuida como en <span class="accent-word">casa</span>.</h1>
+      <h1 data-lang-content="en">A team that cares for you like <span class="accent-word">family</span>.</h1>
+      <p class="hero-sub" data-lang-content="es">En Menendez Dental Associates, el Dr. Menendez lidera un equipo completo de profesionales dedicados a tu sonrisa y la de toda tu familia — en español o en inglés, como te sientas más cómodo.</p>
+      <p class="hero-sub" data-lang-content="en">At Menendez Dental Associates, Dr. Menendez leads a full team of dedicated professionals caring for your smile and your whole family's — in English or Spanish, whichever feels like home.</p>
+      <div class="hero-actions">
+        <a href="#turnos" class="btn btn-primary" data-lang-content="es">Agendar mi turno</a>
+        <a href="#turnos" class="btn btn-primary" data-lang-content="en">Book my visit</a>
+        <a href="tel:+13052267135" class="btn btn-outline" data-lang-content="es">Llamar ahora</a>
+        <a href="tel:+13052267135" class="btn btn-outline" data-lang-content="en">Call now</a>
+      </div>
+      <div class="hero-trust">
+        <div class="trust-item">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.7 6.9L12 17.3 5.7 20.8l1.7-6.9L2 9.2l7.1-.6z"/></svg>
+          <span><span class="t-num">1,210 reseñas · 5.0</span><span class="t-label" data-lang-content="es">en Google</span><span class="t-label" data-lang-content="en">on Google</span></span>
+        </div>
+        <div class="trust-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21c-4.97-4.5-8-8.28-8-12a8 8 0 1 1 16 0c0 3.72-3.03 7.5-8 12z"/><circle cx="12" cy="9" r="2.5"/></svg>
+          <span><span class="t-num">SW 107th Ave</span><span class="t-label" data-lang-content="es">Miami, FL</span><span class="t-label" data-lang-content="en">Miami, FL</span></span>
+        </div>
+        <div class="trust-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          <span><span class="t-num" data-lang-content="es">Español &amp; English</span><span class="t-num" data-lang-content="en">English &amp; Español</span><span class="t-label" data-lang-content="es">todo el equipo</span><span class="t-label" data-lang-content="en">whole team bilingual</span></span>
+        </div>
+      </div>
+    </div>
+    <div class="hero-visual reveal reveal-delay-1">
+      <div class="img-main">
+        <!-- REEMPLAZAR: ya es foto real (paciente-nino.png) — colaboradora y paciente pediátrico en el pasillo -->
+        <img src="images/paciente-nino.png" alt="Colaboradora de Menendez Dental caminando con un paciente pediátrico en el consultorio" loading="eager">
+      </div>
+      <div class="img-float">
+        <!-- REEMPLAZAR: ya es foto real (recepcion.png) — área de recepción -->
+        <img src="images/recepcion.png" alt="Recepción de Menendez Dental Associates con cartel 'Welcome to our Home'" loading="lazy">
+      </div>
+      <div class="card-float">
+        <div class="stars">★★★★★</div>
+        <div>
+          <div class="cf-num">1,210+</div>
+          <div class="cf-label" data-lang-content="es">pacientes felices</div>
+          <div class="cf-label" data-lang-content="en">happy patients</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SERVICIOS ================= -->
+<section class="section" id="servicios">
+  <div class="container">
+    <div class="section-head reveal">
+      <p class="eyebrow" data-lang-content="es">Qué hacemos</p>
+      <p class="eyebrow" data-lang-content="en">What we do</p>
+      <h2 data-lang-content="es">Cuidado dental para cada etapa de tu familia.</h2>
+      <h2 data-lang-content="en">Dental care for every stage of your family.</h2>
+      <p data-lang-content="es">Desde el primer control hasta un tratamiento más complejo, todo bajo un mismo techo — con la calidez de un equipo que te conoce por tu nombre.</p>
+      <p data-lang-content="en">From a first checkup to more complex treatment, all under one roof — with the warmth of a team that knows you by name.</p>
+    </div>
+    <div class="services-grid">
+      <div class="service-card reveal">
+        <div class="icon-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3c-2.5 0-4 1.6-4 4 0 2.2.7 3.2.7 5.4 0 2-1 4.6-1 6.1 0 1 .6 1.5 1.3 1.5 1.5 0 1.4-3.6 3-3.6s1.5 3.6 3 3.6c.7 0 1.3-.5 1.3-1.5 0-1.5-1-4.1-1-6.1 0-2.2.7-3.2.7-5.4 0-2.4-1.5-4-4-4z"/></svg></div>
+        <h3 data-lang-content="es">Odontología Familiar</h3><h3 data-lang-content="en">Family Dentistry</h3>
+        <p data-lang-content="es">Controles y limpiezas para cada integrante de la casa, desde los más chicos.</p>
+        <p data-lang-content="en">Checkups and cleanings for every member of the family, from the little ones up.</p>
+      </div>
+      <div class="service-card reveal reveal-delay-1">
+        <div class="icon-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2l8 4v6c0 5-3.4 8.5-8 10-4.6-1.5-8-5-8-10V6z"/></svg></div>
+        <h3 data-lang-content="es">Odontología Restaurativa</h3><h3 data-lang-content="en">Restorative Dentistry</h3>
+        <p data-lang-content="es">Devolvemos función y forma a dientes dañados o desgastados.</p>
+        <p data-lang-content="en">Restoring function and form to damaged or worn teeth.</p>
+      </div>
+      <div class="service-card reveal reveal-delay-2">
+        <div class="icon-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 12s3-7 8-7 8 7 8 7-3 7-8 7-8-7-8-7z"/><circle cx="12" cy="12" r="2.5"/></svg></div>
+        <h3 data-lang-content="es">Odontología Cosmética</h3><h3 data-lang-content="en">Cosmetic Dentistry</h3>
+        <p data-lang-content="es">Sonrisas más luminosas y parejas, a tu ritmo y presupuesto.</p>
+        <p data-lang-content="en">Brighter, more even smiles, at your pace and budget.</p>
+      </div>
+      <div class="service-card reveal">
+        <div class="icon-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7-4.5-9.5-9C.9 8.5 3 4 7 4c2 0 3.6 1 5 3 1.4-2 3-3 5-3 4 0 6.1 4.5 4.5 8-2.5 4.5-9.5 9-9.5 9z"/></svg></div>
+        <h3 data-lang-content="es">Odontología Preventiva</h3><h3 data-lang-content="en">Preventative Care</h3>
+        <p data-lang-content="es">La mejor forma de evitar tratamientos grandes es cuidar a tiempo.</p>
+        <p data-lang-content="en">The best treatment is the one you never need — we catch things early.</p>
+      </div>
+      <div class="service-card reveal reveal-delay-1">
+        <div class="icon-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2v20M4 8h16M4 16h16"/></svg></div>
+        <h3 data-lang-content="es">Endodoncia</h3><h3 data-lang-content="en">Root Canal</h3>
+        <p data-lang-content="es">Tratamiento de conducto cómodo, hecho por manos con experiencia.</p>
+        <p data-lang-content="en">Comfortable root canal treatment, in experienced hands.</p>
+      </div>
+      <div class="service-card featured reveal reveal-delay-2">
+        <div class="icon-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg></div>
+        <h3 data-lang-content="es">Cuidado de Urgencias</h3><h3 data-lang-content="en">Emergency Care</h3>
+        <p data-lang-content="es">Un dolor no espera turno — llamanos y te acomodamos lo antes posible.</p>
+        <p data-lang-content="en">Pain doesn't wait for an appointment — call us and we'll fit you in as soon as we can.</p>
+        <a href="tel:+13058217008" data-lang-content="es">Llamar a urgencias →</a>
+        <a href="tel:+13058217008" data-lang-content="en">Call emergency line →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SOBRE LOS DOCTORES ================= -->
+<section class="section section-alt" id="doctores">
+  <div class="container doctors">
+    <div class="doctors-visual reveal">
+      <div class="dv-main">
+        <!-- ya es foto real (doctores.png) — Dr. Martinez y Dr. Menendez juntos -->
+        <img src="images/doctores.png" alt="Dr. Lester Martinez y Dr. Menendez, equipo líder de Menendez Dental Associates" loading="lazy">
+      </div>
+      <div class="dv-badge">
+        <div class="dv-badge-num" data-lang-content="es">Se habla</div>
+        <div class="dv-badge-num" data-lang-content="en">We speak</div>
+        <div class="dv-badge-label">Español &amp; English</div>
+      </div>
+    </div>
+    <div class="doctors-copy reveal reveal-delay-1">
+      <p class="eyebrow" data-lang-content="es">Conocé a tu equipo</p>
+      <p class="eyebrow" data-lang-content="en">Meet your team</p>
+      <h2 data-lang-content="es">No es un consultorio. Es un equipo liderado por el Dr. Menendez.</h2>
+      <h2 data-lang-content="en">Not just an office. A team led by Dr. Menendez.</h2>
+      <p data-lang-content="es">El Dr. Menendez fundó esta clínica para que sus pacientes tuvieran algo más que una cita rápida: un lugar conocido, con un equipo estable que los acompaña visita tras visita, año tras año.</p>
+      <p data-lang-content="en">Dr. Menendez built this practice to be more than a quick appointment: a familiar place, with a steady team that shows up for you visit after visit, year after year.</p>
+      <div class="doctor-names">
+        <div class="doctor-name-pill"><span class="dot">LM</span> Dr. Lester Martinez, DMD</div>
+        <div class="doctor-name-pill"><span class="dot">DM</span> Dr. Menendez, DMD</div>
+      </div>
+      <div class="credential-pills">
+        <div class="credential-pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg> <span data-lang-content="es">Tecnología CEREC</span><span data-lang-content="en">CEREC technology</span></div>
+        <div class="credential-pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg> <span data-lang-content="es">Imagen 3D Cone Beam</span><span data-lang-content="en">3D Cone Beam imaging</span></div>
+        <div class="credential-pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg> <span data-lang-content="es">Financiamiento disponible</span><span data-lang-content="en">Financing available</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= COMO EN CASA (sección firma) ================= -->
+<section class="section">
+  <div class="home-section reveal">
+    <div class="home-grid">
+      <div class="home-copy">
+        <p class="eyebrow" data-lang-content="es">Nuestra manera de recibirte</p>
+        <p class="eyebrow" data-lang-content="en">The way we welcome you</p>
+        <h2 data-lang-content="es">"Bienvenido a nuestra casa" — lo dice el cartel, y lo sentimos así.</h2>
+        <h2 data-lang-content="en">"Welcome to our home" — it's on the sign, and we mean it.</h2>
+        <p data-lang-content="es">Sabemos que cambiar de dentista da un poco de pereza. Por eso construimos un espacio donde te reciben por tu nombre, te explican todo en el idioma que prefieras, y el mismo equipo te acompaña en cada visita — nada de caras nuevas cada vez.</p>
+        <p data-lang-content="en">We know switching dentists feels like a hassle. That's why we built a space where you're greeted by name, everything is explained in whichever language you prefer, and the same team is with you every visit — never a new face each time.</p>
+        <span class="quote-tag" data-lang-content="es">+800 seguidores en Instagram y Facebook ya son parte de esta familia.</span>
+        <span class="quote-tag" data-lang-content="en">800+ followers on Instagram and Facebook are already part of this family.</span>
+      </div>
+      <div class="home-visual">
+        <!-- ya es foto real (equipo.png) — recortada verticalmente para el layout -->
+        <img class="hv-tall" src="images/equipo.png" alt="Equipo completo de Menendez Dental Associates" loading="lazy">
+        <img class="hv-a" src="images/dr-menendez-thumbsup.png" alt="Dr. Menendez saludando en el consultorio" loading="lazy">
+        <img class="hv-b" src="images/dr-menendez-staff.png" alt="Dr. Menendez junto a su equipo y un paciente" loading="lazy">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PROCESO NUMERADO ================= -->
+<section class="section">
+  <div class="container">
+    <div class="section-head reveal">
+      <p class="eyebrow" data-lang-content="es">Tu primera visita</p>
+      <p class="eyebrow" data-lang-content="en">Your first visit</p>
+      <h2 data-lang-content="es">De la primera llamada a tu próxima sonrisa.</h2>
+      <h2 data-lang-content="en">From the first call to your next smile.</h2>
+    </div>
+    <div class="process-list">
+      <div class="process-item reveal">
+        <div class="process-num">01</div>
+        <h3 data-lang-content="es">Nos contás qué te preocupa</h3><h3 data-lang-content="en">Tell us what's on your mind</h3>
+        <p data-lang-content="es">Por teléfono o en el formulario, en español o inglés.</p>
+        <p data-lang-content="en">By phone or form, in English or Spanish.</p>
+      </div>
+      <div class="process-item reveal reveal-delay-1">
+        <div class="process-num">02</div>
+        <h3 data-lang-content="es">Evaluación completa</h3><h3 data-lang-content="en">Full evaluation</h3>
+        <p data-lang-content="es">Diagnóstico con tecnología 3D, sin apuros ni sorpresas.</p>
+        <p data-lang-content="en">3D-assisted diagnosis, no rush, no surprises.</p>
+      </div>
+      <div class="process-item reveal reveal-delay-2">
+        <div class="process-num">03</div>
+        <h3 data-lang-content="es">Plan a tu medida</h3><h3 data-lang-content="en">A plan built for you</h3>
+        <p data-lang-content="es">Te explicamos opciones, tiempos y financiamiento posible.</p>
+        <p data-lang-content="en">We walk you through options, timing, and financing.</p>
+      </div>
+      <div class="process-item reveal reveal-delay-3">
+        <div class="process-num">04</div>
+        <h3 data-lang-content="es">El mismo equipo, siempre</h3><h3 data-lang-content="en">The same team, every time</h3>
+        <p data-lang-content="es">Seguimiento cercano hasta el resultado — y después también.</p>
+        <p data-lang-content="en">Close follow-up to the result — and beyond.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= RESEÑAS ================= -->
+<section class="section section-alt" id="resenas">
+  <div class="container reviews-band">
+    <div class="reviews-stat reveal">
+      <div class="stars-big">★★★★★</div>
+      <div class="big-num">1,210</div>
+      <div class="big-label" data-lang-content="es">reseñas de 5 estrellas en Google</div>
+      <div class="big-label" data-lang-content="en">5-star reviews on Google</div>
+      <div class="social-counts">
+        <a href="https://www.instagram.com/menendezdental/" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg>
+          <span class="sc-num">839</span>
+          <span data-lang-content="es">seguidores IG</span><span data-lang-content="en">IG followers</span>
+        </a>
+        <a href="https://www.facebook.com/MenendezDental/" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+          <span class="sc-num">1,454</span>
+          <span data-lang-content="es">seguidores FB</span><span data-lang-content="en">FB followers</span>
+        </a>
+      </div>
+    </div>
+    <div class="reviews-copy reveal reveal-delay-1">
+      <p class="eyebrow" data-lang-content="es">Prueba social real</p>
+      <p class="eyebrow" data-lang-content="en">Real social proof</p>
+      <h2 data-lang-content="es">Más de mil pacientes ya nos eligieron.</h2>
+      <h2 data-lang-content="en">Over a thousand patients already chose us.</h2>
+      <p data-lang-content="es">Nuestra comunidad en Miami habla por nosotros — en Google, Instagram y Facebook. Y seguimos creciendo cada semana con contenido y novedades del consultorio.</p>
+      <p data-lang-content="en">Our Miami community speaks for us — on Google, Instagram, and Facebook. And we keep growing every week with fresh updates from the practice.</p>
+      <div class="reviews-badges">
+        <div class="review-badge">
+          <div class="rb-num" data-lang-content="es">Familiar</div><div class="rb-num" data-lang-content="en">Family-run</div>
+          <div class="rb-label" data-lang-content="es">liderado por el Dr. Menendez</div><div class="rb-label" data-lang-content="en">led by Dr. Menendez</div>
+        </div>
+        <div class="review-badge">
+          <div class="rb-num">100%</div>
+          <div class="rb-label" data-lang-content="es">bilingüe (ES/EN)</div><div class="rb-label" data-lang-content="en">bilingual (EN/ES)</div>
+        </div>
+        <div class="review-badge">
+          <div class="rb-num" data-lang-content="es">Mismo día</div><div class="rb-num" data-lang-content="en">Same-day</div>
+          <div class="rb-label" data-lang-content="es">atención de urgencias</div><div class="rb-label" data-lang-content="en">emergency visits</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= TURNOS + UBICACION ================= -->
+<section class="section" id="turnos">
+  <div class="container">
+    <div class="section-head center reveal">
+      <p class="eyebrow" data-lang-content="es">Agendá tu visita</p>
+      <p class="eyebrow" data-lang-content="en">Book your visit</p>
+      <h2 data-lang-content="es">Encontrá un horario que te quede cómodo.</h2>
+      <h2 data-lang-content="en">Find a time that works for you.</h2>
+    </div>
+    <div class="book-grid">
+      <div class="book-form reveal">
+        <div id="formDefault">
+          <h3 data-lang-content="es">Solicitá tu turno</h3><h3 data-lang-content="en">Request your appointment</h3>
+          <p data-lang-content="es">Te confirmamos por teléfono en menos de 24hs hábiles.</p>
+          <p data-lang-content="en">We'll confirm by phone within 24 business hours.</p>
+          <!-- PRODUCCIÓN: reemplazar por embed de NexHealth/LocalMed o Calendly según contrate el cliente -->
+          <form id="apptForm">
+            <div class="form-row">
+              <div class="form-field">
+                <label for="fName" data-lang-content="es">Nombre completo</label><label for="fName" data-lang-content="en">Full name</label>
+                <input type="text" id="fName" required placeholder="Ej. María Pérez">
+              </div>
+              <div class="form-field">
+                <label for="fPhone" data-lang-content="es">Teléfono</label><label for="fPhone" data-lang-content="en">Phone</label>
+                <input type="tel" id="fPhone" required placeholder="(305) 000-0000">
+              </div>
+            </div>
+            <div class="form-field">
+              <label for="fReason" data-lang-content="es">Motivo de la visita</label><label for="fReason" data-lang-content="en">Reason for visit</label>
+              <select id="fReason" required>
+                <option value="" data-lang-content="es">Elegí una opción</option>
+                <option value="" data-lang-content="en">Choose an option</option>
+                <option data-lang-content="es">Control / limpieza</option><option data-lang-content="en">Checkup / cleaning</option>
+                <option data-lang-content="es">Dolor o urgencia</option><option data-lang-content="en">Pain or emergency</option>
+                <option data-lang-content="es">Cosmética / estética</option><option data-lang-content="en">Cosmetic</option>
+                <option data-lang-content="es">Otro</option><option data-lang-content="en">Other</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label for="fDate" data-lang-content="es">Fecha preferida</label><label for="fDate" data-lang-content="en">Preferred date</label>
+              <input type="date" id="fDate" required>
+            </div>
+            <button type="submit" class="btn btn-primary" data-lang-content="es">Enviar solicitud</button>
+            <button type="submit" class="btn btn-primary" data-lang-content="en">Send request</button>
+          </form>
+        </div>
+        <div class="form-success" id="formSuccess">
+          <div class="fs-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg></div>
+          <h3 data-lang-content="es">¡Listo! Recibimos tu solicitud.</h3><h3 data-lang-content="en">Done! We got your request.</h3>
+          <p data-lang-content="es">Te vamos a llamar al número que dejaste para confirmar el horario. Si es urgente, llamanos ya al (305) 226-7135.</p>
+          <p data-lang-content="en">We'll call the number you left to confirm the time. If it's urgent, call us now at (305) 226-7135.</p>
+        </div>
+      </div>
+      <div class="location-panel reveal reveal-delay-1">
+        <div class="location-card">
+          <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21c-4.97-4.5-8-8.28-8-12a8 8 0 1 1 16 0c0 3.72-3.03 7.5-8 12z"/><circle cx="12" cy="9" r="2.5"/></svg>
+            <span data-lang-content="es">Ubicación &amp; horarios</span><span data-lang-content="en">Location &amp; hours</span>
+          </h3>
+          <p style="margin-bottom:16px; font-weight:600; color:var(--ink);">3721 SW 107th Ave, Miami, FL 33165</p>
+          <div class="hours-row"><span data-lang-content="es">Lun, Miér, Vie</span><span data-lang-content="en">Mon, Wed, Fri</span><span>9:00 AM – 6:00 PM</span></div>
+          <div class="hours-row"><span data-lang-content="es">Mar, Jue</span><span data-lang-content="en">Tue, Thu</span><span>9:00 AM – 7:00 PM</span></div>
+          <div class="hours-row"><span data-lang-content="es">Sáb &amp; Dom</span><span data-lang-content="en">Sat &amp; Sun</span><span data-lang-content="es">Cerrado</span><span data-lang-content="en">Closed</span></div>
+        </div>
+        <div class="map-embed">
+          <!-- REEMPLAZAR: iframe funciona en producción (GitHub Pages); puede fallar en preview sandbox -->
+          <iframe src="https://maps.google.com/maps?q=3721%20SW%20107th%20Ave%2C%20Miami%2C%20FL%2033165&t=&z=15&ie=UTF8&iwloc=&output=embed" loading="lazy" title="Mapa de ubicación Menendez Dental Associates"></iframe>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CTA FINAL ================= -->
+<section class="section">
+  <div class="cta-final reveal">
+    <h2 data-lang-content="es">¿Hace cuánto no vas al dentista?</h2>
+    <h2 data-lang-content="en">How long has it been since your last visit?</h2>
+    <p data-lang-content="es">El primer paso es una llamada. Nuestro equipo te espera en Miami, en español o en inglés.</p>
+    <p data-lang-content="en">The first step is a phone call. Our team is waiting for you in Miami, in English or Spanish.</p>
+    <div class="cta-final-actions">
+      <a href="tel:+13052267135" class="btn btn-light" data-lang-content="es">Llamar al (305) 226-7135</a>
+      <a href="tel:+13052267135" class="btn btn-light" data-lang-content="en">Call (305) 226-7135</a>
+      <a href="#turnos" class="btn btn-outline" data-lang-content="es">Agendar online</a>
+      <a href="#turnos" class="btn btn-outline" data-lang-content="en">Book online</a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand">
+          <img src="images/logo.png" alt="Menendez Dental Associates">
+          <span>Menendez Dental</span>
+        </div>
+        <p style="font-size:0.9rem; max-width:280px; margin-bottom:20px;" data-lang-content="es">Odontología familiar, restaurativa, cosmética y de urgencias en el corazón de Miami.</p>
+        <p style="font-size:0.9rem; max-width:280px; margin-bottom:20px;" data-lang-content="en">Family, restorative, cosmetic, and emergency dentistry in the heart of Miami.</p>
+        <div class="footer-social">
+          <a href="https://www.instagram.com/menendezdental/" target="_blank" rel="noopener" aria-label="Instagram">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg>
+          </a>
+          <a href="https://www.facebook.com/MenendezDental/" target="_blank" rel="noopener" aria-label="Facebook">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+          </a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4 data-lang-content="es">Navegación</h4><h4 data-lang-content="en">Navigate</h4>
+        <ul>
+          <li><a href="#servicios" data-lang-content="es">Servicios</a><a href="#servicios" data-lang-content="en">Services</a></li>
+          <li><a href="#doctores" data-lang-content="es">Doctores</a><a href="#doctores" data-lang-content="en">Doctors</a></li>
+          <li><a href="#resenas" data-lang-content="es">Reseñas</a><a href="#resenas" data-lang-content="en">Reviews</a></li>
+          <li><a href="#turnos" data-lang-content="es">Turnos</a><a href="#turnos" data-lang-content="en">Booking</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4 data-lang-content="es">Contacto</h4><h4 data-lang-content="en">Contact</h4>
+        <ul>
+          <li><a href="tel:+13052267135">(305) 226-7135</a></li>
+          <li><a href="tel:+13058217008">(305) 821-7008</a></li>
+          <li><a href="mailto:menendezdental@yahoo.com">menendezdental@yahoo.com</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4 data-lang-content="es">Dirección</h4><h4 data-lang-content="en">Address</h4>
+        <ul>
+          <li>3721 SW 107th Ave</li>
+          <li>Miami, FL 33165</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; <span id="yearNow">2026</span> Menendez Dental Associates, P.A. <span data-lang-content="es">Todos los derechos reservados.</span><span data-lang-content="en">All rights reserved.</span></span>
+      <span data-lang-content="es">Sitio de demostración — diseño y desarrollo por Ticca Mkt.</span>
+      <span data-lang-content="en">Demo site — design and development by Ticca Mkt.</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ================= STICKY MOBILE CTA ================= -->
+<div class="sticky-cta">
+  <a href="tel:+13052267135" class="call">
+    <span data-lang-content="es">Llamar</span><span data-lang-content="en">Call</span>
+  </a>
+  <a href="#turnos" class="book">
+    <span data-lang-content="es">Agendar</span><span data-lang-content="en">Book</span>
+  </a>
+</div>
+
+<script>
+(function(){
+  // header scroll state
+  var header = document.getElementById('siteHeader');
+  function onScroll(){
+    if(window.scrollY > 40){ header.classList.add('scrolled'); }
+    else{ header.classList.remove('scrolled'); }
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+
+  // mobile menu
+  var hamburger = document.getElementById('hamburgerBtn');
+  var mobileMenu = document.getElementById('mobileMenu');
+  hamburger.addEventListener('click', function(){
+    var isOpen = mobileMenu.classList.toggle('open');
+    hamburger.classList.toggle('open', isOpen);
+    hamburger.setAttribute('aria-expanded', isOpen);
+  });
+  mobileMenu.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click', function(){
+      mobileMenu.classList.remove('open');
+      hamburger.classList.remove('open');
+      hamburger.setAttribute('aria-expanded', 'false');
+    });
+  });
+
+  // language toggle
+  var langButtons = document.querySelectorAll('[data-set-lang]');
+  langButtons.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var lang = btn.getAttribute('data-set-lang');
+      document.documentElement.setAttribute('data-lang', lang);
+      langButtons.forEach(function(b){ b.classList.toggle('active', b.getAttribute('data-set-lang') === lang); });
+      rebuildSelectOptions(lang);
+    });
+  });
+
+  // rebuild <select> options for current language (CSS display:none doesn't hide <option> reliably)
+  function rebuildSelectOptions(lang){
+    document.querySelectorAll('select').forEach(function(sel){
+      var opts = Array.prototype.slice.call(sel.querySelectorAll('option[data-lang-content]'));
+      opts.forEach(function(opt){
+        opt.hidden = opt.getAttribute('data-lang-content') !== lang;
+      });
+      // pick first visible as selected if current selected is hidden
+      var current = sel.options[sel.selectedIndex];
+      if(current && current.hidden){
+        var firstVisible = opts.find(function(o){ return !o.hidden; });
+        if(firstVisible){ sel.value = firstVisible.value; }
+      }
+    });
+  }
+  rebuildSelectOptions('es');
+
+  // scroll reveal
+  var revealEls = document.querySelectorAll('.reveal');
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(entry){
+      if(entry.isIntersecting){
+        entry.target.classList.add('is-visible');
+        io.unobserve(entry.target);
+      }
+    });
+  }, {threshold:0.15});
+  revealEls.forEach(function(el){ io.observe(el); });
+
+  // appointment form
+  var apptForm = document.getElementById('apptForm');
+  var formDefault = document.getElementById('formDefault');
+  var formSuccess = document.getElementById('formSuccess');
+  apptForm.addEventListener('submit', function(e){
+    e.preventDefault();
+    if(!apptForm.checkValidity()){ apptForm.reportValidity(); return; }
+    formDefault.style.display = 'none';
+    formSuccess.classList.add('show');
+  });
+
+  // min date = today
+  var dateInput = document.getElementById('fDate');
+  if(dateInput){
+    var today = new Date().toISOString().split('T')[0];
+    dateInput.setAttribute('min', today);
+  }
+
+  document.getElementById('yearNow').textContent = new Date().getFullYear();
+})();
+</script>
+</body>
+</html>
